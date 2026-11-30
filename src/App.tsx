@@ -3768,21 +3768,23 @@ const AreaDetail = () => {
               <div className="p-5 bg-accent/10 rounded-2xl border-l-4 border-accent text-primary font-bold text-lg leading-snug">
                 {area.highlightText}
               </div>
-            ) : (
+            ) : !area.hideDefaultDescription ? (
               <p>
                 En AKHYDRA, entendemos que cada desafío en {area.name} requiere una combinación única de rigurosidad científica, innovación tecnológica y compromiso ético. Nuestro equipo multidisciplinario trabaja integrando todas las variables para ofrecer soluciones eficientes y sostenibles.
               </p>
-            )}
+            ) : null}
           </div>
 
           {area.sections && area.sections.length > 0 && (
             <div className="space-y-6 pt-2">
               {area.sections.map((sec, idx) => (
                 <div key={idx} className="bg-surface p-6 rounded-2xl border border-primary/10 shadow-sm space-y-4">
-                  <h3 className="text-2xl font-bold text-primary flex items-center gap-3">
-                    <span className="w-3 h-3 rounded-full bg-accent inline-block shrink-0" />
-                    {sec.title}
-                  </h3>
+                  {sec.title && (
+                    <h3 className="text-2xl font-bold text-primary flex items-center gap-3">
+                      <span className="w-3 h-3 rounded-full bg-accent inline-block shrink-0" />
+                      {sec.title}
+                    </h3>
+                  )}
                   {sec.description && (
                     <p className="text-primary/80 font-medium text-base leading-relaxed pl-6 border-l-2 border-accent/20">
                       {sec.description}
@@ -3791,12 +3793,24 @@ const AreaDetail = () => {
                   {sec.items && sec.items.length > 0 && (
                     <ul className="grid grid-cols-1 gap-2.5 pl-2 pt-1">
                       {sec.items.map((item, itemIdx) => (
-                        <li key={itemIdx} className="flex items-start gap-3 text-primary/80 font-medium text-base">
+                        <li
+                          key={itemIdx}
+                          className="flex items-start gap-3 text-base font-medium text-primary/80"
+                        >
                           <CheckCircle2 size={18} className="text-accent shrink-0 mt-1" />
                           <span>{item}</span>
                         </li>
                       ))}
                     </ul>
+                  )}
+                  {sec.footerLines && sec.footerLines.length > 0 && (
+                    <div className="pt-3 pl-2 space-y-1.5 border-t border-primary/10">
+                      {sec.footerLines.map((line, lineIdx) => (
+                        <p key={lineIdx} className="font-bold text-primary text-base leading-snug">
+                          {line}
+                        </p>
+                      ))}
+                    </div>
                   )}
                 </div>
               ))}
@@ -3842,8 +3856,8 @@ const AreaDetail = () => {
           )}
         </motion.div>
 
-        <div className="space-y-8">
-          <div className="aspect-video rounded-3xl overflow-hidden shadow-2xl relative group cursor-pointer">
+        <div className="space-y-8 md:sticky md:top-28">
+          <div className={`${area.sections && area.sections.length > 0 ? 'aspect-[4/3]' : 'aspect-video'} rounded-3xl overflow-hidden shadow-2xl relative group cursor-pointer`}>
             <img 
               src={area.gallery?.[0] || `https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&q=80&w=800`} 
               alt="Detalle Técnico" 
@@ -3860,7 +3874,7 @@ const AreaDetail = () => {
             <div className="absolute inset-0 bg-gradient-to-t from-primary/30 to-transparent" />
           </div>
           <div className="grid grid-cols-2 gap-8">
-            <div className="aspect-square rounded-3xl overflow-hidden shadow-xl relative group cursor-pointer">
+            <div className={`${area.sections && area.sections.length > 0 ? 'aspect-[4/5]' : 'aspect-square'} rounded-3xl overflow-hidden shadow-xl relative group cursor-pointer`}>
               <img 
                 src={area.gallery?.[1] || `https://images.unsplash.com/photo-1541888946425-d81bb19480c5?auto=format&fit=crop&q=80&w=600`} 
                 alt="Obra" 
@@ -3875,7 +3889,7 @@ const AreaDetail = () => {
                 />
               </div>
             </div>
-            <div className="aspect-square rounded-3xl overflow-hidden shadow-xl relative group cursor-pointer">
+            <div className={`${area.sections && area.sections.length > 0 ? 'aspect-[4/5]' : 'aspect-square'} rounded-3xl overflow-hidden shadow-xl relative group cursor-pointer`}>
               <img 
                 src={area.gallery?.[2] || `https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&q=80&w=600`} 
                 alt="Laboratorio" 

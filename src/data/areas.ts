@@ -1,7 +1,8 @@
 export interface AreaSection {
-  title: string;
+  title?: string;
   description?: string;
   items?: string[];
+  footerLines?: string[];
 }
 
 export interface AreaLink {
@@ -17,6 +18,7 @@ export interface AreaInfo {
   image: string;
   fullDescription: string;
   highlightText?: string;
+  hideDefaultDescription?: boolean;
   sections?: AreaSection[];
   gallery?: string[];
   externalLinks?: AreaLink[];
@@ -186,6 +188,27 @@ export const areasData: AreaInfo[] = [
     description: "Gestión de trámites, permisos y habilitaciones ante entes reguladores.",
     image: "http://akhydra.com.ar/wp-content/uploads/2023/07/gestoria_01.jpg",
     fullDescription: "Agilizamos el camino burocrático de sus proyectos. Nos encargamos de todas las gestiones ante entes reguladores, asegurando la obtención de permisos y habilitaciones en los tiempos planificados.",
+    hideDefaultDescription: true,
+    sections: [
+      {
+        title: "Autoridad del Agua (ADA) Res. 1746/25:",
+        items: [
+          "Prefactibilidades: prefactibilidad hidráulica / de explotación del recurso hídrico subterráneo (disponibilidad) | de vuelco de efluentes líquidos cloacales previamente tratados.",
+          "Aptitud Hidráulica de Obra/ Aptitud para obra de Vuelco/para obra de Explotación Subterránea/ para obra de Explotación Superficial",
+          "Permiso Hidráulica de Obra; para obra de Vuelco; para obra de Explotación Subterránea; para obra de Explotación Superficial",
+          "Demarcación de la línea de ribera",
+          "Visado de planos de mensura",
+          "Consultas y seguimientos de expedientes",
+          "Programa GELFI"
+        ],
+        footerLines: [
+          "Ministerio de Ambiente de la provincia de Buenos Aires (ex OPDS)",
+          "AYSA",
+          "Dirección de vialidad",
+          "Otros (¡consultanos!)"
+        ]
+      }
+    ],
     gallery: [
       "http://akhydra.com.ar/wp-content/uploads/2023/07/gestoria_02.jpg",
       "http://akhydra.com.ar/wp-content/uploads/2023/07/gestoria_03.jpg",

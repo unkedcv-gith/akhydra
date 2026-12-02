@@ -2077,26 +2077,13 @@ const Footer = () => {
           </div>
           
           <div className="flex items-center gap-6">
-            <div className="flex gap-8 text-white/40">
-              <a href="#" className="hover:text-white transition-colors">Privacidad</a>
-              <a href="#" className="hover:text-white transition-colors">Términos</a>
-            </div>
-
-            <div className="h-4 w-[1px] bg-white/10 hidden md:block" />
-
             <a 
               href="https://www.unke.com.ar" 
               target="_blank" 
               rel="noopener noreferrer"
               className="flex items-center gap-2 group transition-all"
             >
-              <span className="text-white/30 group-hover:text-white/60 transition-colors">Desarrollado por</span>
-              <img 
-                src="https://unke.com.ar/img/logo/logo.png" 
-                alt="UNKE" 
-                className="h-4 w-auto grayscale brightness-200 contrast-100 opacity-40 group-hover:opacity-100 group-hover:grayscale-0 transition-all duration-500"
-                referrerPolicy="no-referrer"
-              />
+              <span className="text-white/30 group-hover:text-white/60 transition-colors">DESARROLLADO POR UNKE</span>
             </a>
           </div>
         </div>

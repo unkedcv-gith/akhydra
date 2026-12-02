@@ -3476,6 +3476,7 @@ export default function App() {
             <Route path="/portfolio" element={<PortfolioPage />} />
             <Route path="/admin" element={<AdminPanel />} />
             <Route path="/proyecto/:projectId" element={<ProjectDetailPage />} />
+            <Route path="*" element={<Home />} />
           </Routes>
         </main>
         <Footer />
@@ -3675,7 +3676,8 @@ const StaffPage = () => {
 
 const AreaDetail = () => {
   const { areaId } = useParams();
-  const area = areasData.find(a => a.id === areaId || (areaId === 'ambiental' && a.id === 'ambiente'));
+  const normalizedAreaId = areaId?.toLowerCase().trim();
+  const area = areasData.find(a => a.id === normalizedAreaId || (normalizedAreaId === 'ambiental' && a.id === 'ambiente'));
   const [projects, setProjects] = useState<Project[]>([]);
   const [loading, setLoading] = useState(true);
 
